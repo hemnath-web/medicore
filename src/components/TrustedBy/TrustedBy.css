@@ -1,0 +1,129 @@
+.trusted-section {
+  background: var(--white);
+  overflow: hidden;
+}
+
+.logos-track-wrapper {
+  margin: 48px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.logos-track-wrapper::before,
+.logos-track-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.logos-track-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, var(--white), transparent);
+}
+
+.logos-track-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, var(--white), transparent);
+}
+
+.logos-track {
+  display: flex;
+  gap: 20px;
+  animation: scroll-logos 30s linear infinite;
+  width: max-content;
+}
+
+.logos-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-logos {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.logo-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 12px 20px;
+  border-radius: 40px;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.logo-pill:hover {
+  border-color: var(--primary-light);
+  box-shadow: 0 4px 20px var(--shadow);
+  transform: translateY(-2px);
+}
+
+.logo-icon-placeholder {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.logo-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-medium);
+}
+
+/* Trust stats */
+.trust-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+  padding: 40px;
+  background: linear-gradient(135deg, var(--primary) 0%, #a29bfe 100%);
+  border-radius: 24px;
+}
+
+.trust-stat {
+  text-align: center;
+  color: white;
+}
+
+.trust-num {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.trust-label {
+  font-size: 0.88rem;
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .trust-stats {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .trust-stats {
+    grid-template-columns: 1fr;
+  }
+}

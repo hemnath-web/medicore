@@ -1,0 +1,242 @@
+.consultants {
+  background: var(--off-white);
+}
+
+.consultants-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.consultant-card {
+  background: var(--card-bg);
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  padding: 28px 24px;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Avatar */
+.doc-avatar-wrap {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doc-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.availability-dot {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--card-bg);
+}
+
+.availability-dot.online {
+  background: #00cc88;
+  animation: pulse-dot 2s infinite;
+}
+
+.availability-dot.offline {
+  background: #aaa;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,204,136,0.5); }
+  50% { box-shadow: 0 0 0 4px rgba(0,204,136,0); }
+}
+
+.doc-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.doc-specialty {
+  font-size: 0.84rem;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* Rating */
+.doc-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.stars-fill {
+  display: flex;
+  gap: 1px;
+}
+
+.rating-num {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--text-dark);
+}
+
+.rating-count {
+  font-size: 0.78rem;
+  color: var(--text-light);
+}
+
+/* Meta */
+.doc-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--off-white);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 20px;
+}
+
+.doc-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+}
+
+.meta-label {
+  font-size: 0.7rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.meta-value {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.meta-value.status-on { color: #00cc88; }
+.meta-value.status-off { color: #aaa; }
+
+.meta-divider {
+  width: 1px;
+  height: 30px;
+  background: var(--border);
+}
+
+/* Actions */
+.doc-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-book {
+  flex: 1;
+  background: var(--primary);
+  color: white;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-book:hover {
+  background: var(--primary-dark);
+  transform: scale(1.02);
+}
+
+.btn-video {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--light-purple);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.btn-video:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* Notice */
+.consultant-notice {
+  background: linear-gradient(135deg, #f0edff 0%, #ffe8f5 100%);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 32px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.dark .consultant-notice {
+  background: linear-gradient(135deg, rgba(108,92,231,0.1) 0%, rgba(253,121,168,0.1) 100%);
+}
+
+.consultant-notice p {
+  font-size: 1rem;
+  color: var(--text-medium);
+  line-height: 1.6;
+  max-width: 560px;
+}
+
+.consultant-notice strong {
+  color: var(--text-dark);
+}
+
+@media (max-width: 900px) {
+  .consultants-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .consultant-notice {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px;
+  }
+}
+
+@media (max-width: 580px) {
+  .consultants-grid {
+    grid-template-columns: 1fr;
+  }
+}
