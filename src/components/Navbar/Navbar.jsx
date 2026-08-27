@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Moon, Sun, Menu, X, Heart } from 'lucide-react'
+import { Moon, Sun, Menu, X } from 'lucide-react'
 import './Navbar.css'
 
 const navLinks = [
@@ -39,7 +39,11 @@ const Navbar = ({ isDark, toggleTheme }) => {
         {/* Logo */}
         <a href="#home" className="navbar-logo" aria-label="Medicore Home">
           <div className="logo-icon">
-            <Heart size={18} fill="white" color="white" />
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M12 8v8" />
+              <path d="M9 12h6" />
+            </svg>
           </div>
           <span className="logo-text">Medicore</span>
         </a>
