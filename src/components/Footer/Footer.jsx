@@ -95,7 +95,6 @@ const Footer = () => (
             {/* App badges */}
             <div className="app-badges">
               <a href="#" className="app-badge" id="appstore-badge" aria-label="Download on App Store">
-                <span className="badge-icon" aria-hidden="true">🍎</span>
                 <div>
                   <div className="badge-sub">Download on the</div>
                   <div className="badge-title">App Store</div>
